@@ -1,5 +1,5 @@
 // GNU GPL v3 License
-// Copyright (c) 2017 github.com:iTrellis
+// Copyright (c) 2017 github.com:ymhhh
 
 package core
 

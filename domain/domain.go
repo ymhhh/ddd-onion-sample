@@ -1,17 +1,7 @@
 // GNU GPL v3 License
-// Copyright (c) 2017 github.com:iTrellis
+// Copyright (c) 2017 github.com:ymhhh
 
 package domain
-
-import "github.com/iTrellis/classloader"
-
-// ClassLoader 类加载器
-var ClassLoader = classloader.NewClassLoader(classloader.Default)
-
-func init() {
-	ClassLoader.LoadClass("user_repository_mock", NewUserMockRepo())
-	// added other repositories like user_repository_mock
-}
 
 // BaseRepository 初始化基础类
 type BaseRepository interface {

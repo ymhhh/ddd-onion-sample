@@ -1,9 +1,9 @@
 // GNU GPL v3 License
-// Copyright (c) 2017 github.com:iTrellis
+// Copyright (c) 2017 github.com:ymhhh
 
 package domain
 
-import "github.com/iTrellis/ddd-onion-sample/core"
+import "github.com/ymhhh/ddd-onion-sample/core"
 
 // UserRepository 用户方法
 type UserRepository interface {

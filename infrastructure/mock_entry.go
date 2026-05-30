@@ -1,44 +1,45 @@
 // GNU GPL v3 License
-// Copyright (c) 2017 github.com:iTrellis
+// Copyright (c) 2017 github.com:ymhhh
 
 package infrastructure
 
 import (
 	"context"
+	"errors"
 	"fmt"
-	"log"
+
+	"github.com/ymhhh/ddd-onion-sample/domain"
+	"github.com/ymhhh/ddd-onion-sample/handlers"
 )
 
 // MockEntryGetUser 测试获取用户
 func MockEntryGetUser() {
+	if app == nil {
+		fmt.Println("app is not initialized")
+		return
+	}
 
-	_, ok := mapHandlers["test"]
+	userHandler, ok := app.Route("user/get")
 	if !ok {
-		fmt.Printf("not found test handler\n")
+		fmt.Println("not found handler: user/get")
+		return
 	}
 
-	ctx := context.WithValue(context.Background(), "id", "1")
-
-	userHandler, ok := mapHandlers["user/get"]
-	if !ok {
-		log.Fatalln("not found test handler:", "user/get")
-	}
-	ctx = context.WithValue(ctx, "method", "post")
-	_, err := userHandler(ctx)
-	if err != nil {
-		fmt.Println(err)
-	}
-
-	ctx = context.WithValue(ctx, "method", "get")
+	ctx := handlers.WithUserID(context.Background(), "1")
 	resp, err := userHandler(ctx)
 	if err != nil {
-		log.Fatalln("not found user John by id: 1")
+		fmt.Printf("get user id=1 failed: %v\n", err)
+		return
 	}
 	fmt.Println(resp)
 
-	ctx = context.WithValue(ctx, "id", "3")
+	ctx = handlers.WithUserID(context.Background(), "3")
 	_, err = userHandler(ctx)
 	if err != nil {
-		log.Fatalln("not found user by id:3")
+		if errors.Is(err, domain.ErrUserNotFound) {
+			fmt.Printf("expected not found: %v\n", err)
+			return
+		}
+		fmt.Printf("get user id=3 failed: %v\n", err)
 	}
 }

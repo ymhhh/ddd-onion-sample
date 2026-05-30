@@ -1,27 +1,25 @@
 // GNU GPL v3 License
-// Copyright (c) 2017 github.com:iTrellis
+// Copyright (c) 2017 github.com:ymhhh
 
 package domain
 
 import (
 	"fmt"
 
-	"github.com/iTrellis/ddd-onion-sample/core"
+	"github.com/ymhhh/ddd-onion-sample/core"
 )
 
 // 模拟用户数据
 var mockUser = map[string]*core.User{
-	"1": &core.User{ID: "1", Name: "John"},
-	"2": &core.User{ID: "2", Name: "Toni"},
+	"1": {ID: "1", Name: "John"},
+	"2": {ID: "2", Name: "Toni"},
 }
 
 // UserMockRepo 用户信息mock
-type UserMockRepo struct {
-	BaseRepository
-}
+type UserMockRepo struct{}
 
 // NewUserMockRepo 获取用户操作对象
-func NewUserMockRepo() UserRepository {
+func NewUserMockRepo() *UserMockRepo {
 	return &UserMockRepo{}
 }
 
@@ -45,7 +43,7 @@ func (*UserMockRepo) GetUsers() ([]core.User, error) {
 func (*UserMockRepo) GetUserByID(id string) (*core.User, error) {
 	user, ok := mockUser[id]
 	if !ok {
-		return nil, fmt.Errorf("unkown user, id: %s", id)
+		return nil, NewUserNotFoundError(id)
 	}
-	return user, nil
+	return &core.User{ID: user.ID, Name: user.Name}, nil
 }

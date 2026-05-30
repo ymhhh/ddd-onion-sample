@@ -1,5 +1,5 @@
 # GNU GPL v3 License
-# Copyright (c) 2016 github.com:iTrellis
+# Copyright (c) 2016 github.com:ymhhh
 
 unexport GOBIN
 
@@ -84,7 +84,13 @@ endif
 %: common-% ;
 
 .PHONY: common-all
-common-all: precheck style check_license lint unused test # build test
+common-all: precheck style check_license lint unused test build
+
+.PHONY: common-build
+common-build:
+	@echo ">> building binary"
+	@mkdir -p bin
+	GO111MODULE=$(GO111MODULE) $(GO) build $(GOOPTS) -o bin/ddd-onion-sample .
 
 .PHONY: common-style
 common-style:

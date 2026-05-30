@@ -1,5 +1,3 @@
-module github.com/iTrellis/ddd-onion-sample
+module github.com/ymhhh/ddd-onion-sample
 
-go 1.13
-
-require github.com/iTrellis/classloader v1.0.0
+go 1.22

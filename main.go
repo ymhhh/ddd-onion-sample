@@ -1,16 +1,18 @@
 // GNU GPL v3 License
-// Copyright (c) 2017 github.com:iTrellis
+// Copyright (c) 2017 github.com:ymhhh
 
 package main
 
-import "github.com/iTrellis/ddd-onion-sample/infrastructure"
+import (
+	"log"
+
+	"github.com/ymhhh/ddd-onion-sample/infrastructure"
+)
 
 func main() {
-	// do somethings with build
+	if err := infrastructure.MainEntry(); err != nil {
+		log.Fatal(err)
+	}
 
-	// 初始化主流程
-	infrastructure.MainEntry()
-
-	// 测试获取用户信息
 	infrastructure.MockEntryGetUser()
 }
