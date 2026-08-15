@@ -1,3 +1,5 @@
+
+
 # ddd-onion-sample
 
 DDD & onion architecture sample in Go.
@@ -24,9 +26,10 @@ make build && ./bin/ddd-onion-sample
 本项目使用显式构造函数注入，不再依赖反射或 ClassLoader：
 
 ```go
-repo := domain.NewUserMockRepo()
-handler, _ := handlers.NewUserHandler(repo)
-app, _ := infrastructure.NewApp(infrastructure.Config{})
+app, err := infrastructure.NewApp(infrastructure.Config{})
+if err != nil {
+    log.Fatal(err)
+}
 ```
 
 替换 `UserRepository` 实现（如真实 DB）只需在 `NewApp` 中切换构造逻辑。
